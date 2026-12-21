@@ -166,16 +166,6 @@ Raw CSV SHA-256 for snapshot verification: `e3f1e1f404788875dcb3f4ec821f47e78b76
 
 The separately distributed Learning Materials and fictional practice data are not part of the assessed project.
 
-## References and AI Assistance
-
-- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api); [Open-Meteo Terms and Licence](https://open-meteo.com/en/terms). ERA5 reanalysis source: ECMWF / Copernicus Climate Change Service.
-- Hyndman & Athanasopoulos, *Forecasting: Principles and Practice*, [Time Series Graphics](https://otexts.com/fpp3/graphics.html) and [The Forecaster's Toolbox](https://otexts.com/fpp3/toolbox.html).
-- [pandas Time Series Tutorial](https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html).
-- [statsmodels Exponential Smoothing Examples](https://www.statsmodels.org/stable/examples/notebooks/generated/exponential_smoothing.html), as a conceptual reference for SES; our equivalent recurrence is implemented using pandas.
-- Lecturer's TSA301 Final Project Guide v9, official GitHub Project Scaffold v9 and separate learning exercises; TSA301 Week 12 Practical Forecasting (21 December 2026).
-
-ChatGPT assisted with adapting the notebook, drafting code and documentation, and explaining the analysis. The team verifies the results and must be able to explain the work and actual individual contributions.
-
 ## Project Status
 
 - **A3.1:** data audit and exploration prepared; preserve the group's existing checkpoint review/submission evidence.
