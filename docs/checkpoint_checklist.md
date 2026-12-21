@@ -15,19 +15,29 @@ Work in `notebooks/project/01_data_exploration.ipynb`.
 
 ## A3.2 — Due 25 Dec (5%)
 Complete project notebooks 02–04.
-- [ ] Chronological train/validation/test split with dates; test kept untouched
-- [ ] Naive or seasonal naive baseline appropriate to horizon
-- [ ] At least one additional previously learned model (e.g. SES, AR or MA), justified
-- [ ] Comparable preliminary validation predictions, MAE/RMSE and plot
-- [ ] Runnable notebook and dependency information; meaningful commits and contribution log
 
-Submit the repository link via the lecturer-announced channel; grant lecturer access. Advanced models are not required at this stage.
+### Technical evidence verified on the original dataset
+- [x] Chronological split with dates and no random shuffling: training 2015–2023, validation 2024–2025, planned retrospective test 1 Jan–8 Dec 2026 (Notebook 02).
+- [x] Naïve and seasonal naïve baselines for lead days 8–14 (seven forecast dates after a fixed observation delay) (Notebook 03).
+- [x] Additional previously learned model: SES with justified training-only alpha selection (Notebook 04).
+- [x] Comparable preliminary validation predictions, MAE/RMSE, labelled actual-versus-forecast plots and interpretation (Notebooks 03–04 and results folder).
+- [x] All 31 code cells rerun in a clean folder on 21 December; seven CSV tables matched archived lead-8–14 validation outputs. Fixed-origin example verifies the seven matched forecast dates.
+- [x] No new test predictions or test scores generated in Notebooks 02–04. Previous exploratory and archived retrospective evaluations are disclosed; do not claim 2026 is untouched.
+
+### Group confirmation before submission
+- [x] Lecturer approval of disclosed retrospective 2026 testing reported by group member. Record the actual approval evidence if available; avoid test-based tuning.
+- [ ] Run 02–04 locally in sequence; review results, interpretations and dependency information.
+- [ ] Preserve/update README and earlier checkpoint records; verify actual member tasks, shared review and contribution links in the team log.
+- [ ] Confirm that the lecturer has access and that all members can explain their assigned work.
+- [ ] Merge reviewed changes into the shared repository; record the dated checkpoint commit or tag and submit the repository link via the lecturer's announced channel.
+
+**Status:** technical draft verified; team confirmation and submission pending. No advanced models required.
 
 ## A3.3 — Due 30 Dec (5%)
-Complete project notebook 05.
+Extend suitable taught statistical models in Notebook 04 as needed and complete project Notebook 05 for the revised evaluation. Consider stationarity/differencing, ACF/PACF and residual diagnostics from Week 12.
 - [ ] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
 - [ ] Preprocessing and model selection use training/validation only; no test-based tuning
-- [ ] Freeze model selection and evaluation protocol before held-out test evaluation; report final test results without repeatedly tuning on them
+- [ ] Freeze revised model selection and evaluation protocol before any agreed retrospective re-evaluation; report the previous evaluation and avoid test-driven tuning
 - [ ] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
 - [ ] Update team contributions and record checkpoint commit/tag
 

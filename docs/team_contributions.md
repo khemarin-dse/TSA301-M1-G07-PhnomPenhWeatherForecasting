@@ -22,3 +22,23 @@ Add a separate dated entry documenting completion and review of the proposal, da
 - [CONFIRM] A3.1 commit or tag and submission link.
 
 Other group members' contributions should be added by the relevant members or verified by the team leader, not guessed. Record actual tasks even if they are planning, review or documentation rather than coding.
+
+
+## Checkpoint 2 — A3.2 (due 25 December 2026)
+
+The draft notebooks and validation outputs were prepared with ChatGPT assistance. The 21 December revision reran all 31 code cells on the original dataset and verified equivalent lead-8–14 validation results. **This is draft verification, not evidence that a specific member contributed or reviewed it.** Each member must record the tasks they actually perform, review the results and be ready to explain their work.
+
+| Date completed | Actual contributor / GitHub username | Task and outcome | Commit / PR / review link |
+|---|---|---|---|
+| [Fill after work] | [Member] | Notebook 02: checked cleaning, split and exported files | [Evidence] |
+| [Fill after work] | [Member] | Notebook 03: reviewed/implemented baselines and interpreted validation | [Evidence] |
+| [Fill after work] | [Member] | Notebook 04: reviewed/implemented SES, parameter choice and model comparison | [Evidence] |
+| [Fill after work] | [Member(s)] | Verified end-to-end run, reviewed results and documentation | [Evidence] |
+| [Fill after work] | [Team leader or reviewer] | Integrated reviewed contributions and recorded submission commit/tag | [Evidence] |
+
+Add or adjust rows to reflect the actual division of work. Keep honest previous checkpoint entries, even if they differ from this draft. Do not use the example rows as claims of completed work.
+
+- Shared review decision / date: [Fill after review]
+- Agreed final holdout arrangement: lecturer approved retrospective 2026 testing, as reported by the group; retain actual approval evidence if available. Earlier evaluation exists; do not tune to it.
+- Next step: extend suitable taught statistical models for Checkpoint 3, compare on validation, and freeze the revised protocol before any agreed retrospective re-evaluation.
+- A3.2 dated commit/tag and submission link: [Pending]
