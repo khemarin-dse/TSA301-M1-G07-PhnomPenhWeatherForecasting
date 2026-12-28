@@ -1,0 +1,15 @@
+origin,date,lead,forecast,lower_80,upper_80,target,model,unit,issue_date,interval_method,freeze_commit
+2026-12-21,2026-12-29,8,0.3191708492529006,0.0,6.3351900636530685,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2026-12-30,9,0.3191708492529006,0.0,6.441525929934149,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2026-12-31,10,0.3191708492529006,0.0,6.217058315044401,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-01,11,0.3191708492529006,0.0,6.075782263359796,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-02,12,0.3191708492529006,0.0,6.295522079491762,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-03,13,0.3191708492529006,0.0,6.181384601165623,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-04,14,0.3191708492529006,0.0,6.179214831841058,rainfall,SES,mm,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2026-12-29,8,28.0,26.23,29.599999999999998,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2026-12-30,9,28.0,26.2,29.5,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2026-12-31,10,28.0,26.2,29.5,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-01,11,28.0,26.199999999999996,29.599999999999998,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-02,12,28.0,26.099999999999998,29.7,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-03,13,28.0,26.1,29.7,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440
+2026-12-21,2027-01-04,14,28.0,25.900000000000002,29.7,temperature_mean,Naive,°C,2026-12-28,Approximate 80% empirical validation-error band by lead,46a3ca8b91d8125b559d5e798b92928c866a1440

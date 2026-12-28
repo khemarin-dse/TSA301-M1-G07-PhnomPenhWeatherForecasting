@@ -10,12 +10,12 @@
 
 People and organizations planning outdoor activities in Phnom Penh may benefit from an estimate of temperature and rainfall over the next seven days. The project investigates whether historical daily weather observations can support short-term planning, such as adjusting activity schedules or preparing for possible rain and heat.
 
-**Forecasting question:** How accurately can traditional time series methods estimate daily mean temperature and daily rainfall at lead times of 1–7 days using observations available at each forecast origin?
+**Forecasting question:** How accurately can traditional time series methods estimate daily mean temperature and daily rainfall for seven future calendar dates, using observations available at each forecast origin? The revised evaluation simulates a seven-day delay, giving leads 8–14 from the last used observation.
 
 - **Preferred-topic targets (approved):** Daily mean temperature (°C) and daily rainfall total (mm).
 - **Scope:** The preferred topic covering temperature and rainfall is approved, as confirmed by the group. The series will be modeled and evaluated separately; if the lecturer requires a single primary target, document the choice before model selection.
 - **Time index and frequency:** Daily local calendar dates (UTC+7).
-- **Forecast horizon:** Seven days. Each forecast contains lead days 1–7, not an entire year's daily weather.
+- **Forecast horizon:** Seven future daily targets; leads 8–14 from the last used observation under the revised delay simulation, not an entire year of daily weather.
 - **Intended use:** One input for short-term activity planning, not a guarantee or substitute for official weather services.
 
 ## 2. Dataset and suitability
@@ -45,16 +45,18 @@ Training-data figures:
 
 These are descriptive observations, not proof of a climate trend or evidence that a specific method is best. ERA5 reanalysis differs from direct station measurements, and rainfall spikes are difficult to reproduce with simple historical methods.
 
-## 4. Tentative forecasting methodology and evaluation
+## 4. Forecasting methodology and evaluation (updated 28 Dec 2026)
 
-Candidate methods for the next checkpoint:
+Original Checkpoint 2 candidate methods:
 - Naïve forecasting as a recent-value benchmark.
 - Seasonal naïve forecasting as a seasonal benchmark, subject to training evidence.
 - Simple exponential smoothing (SES) as an additional taught method. It gives recent observations more weight but has no explicit seasonal component.
 
-The split is chronological: training 2015–2023 (3,287 days); validation 2024–2025 (731 days); planned retrospective test 2026-01-01 to 2026-12-08 (342 days). We use training data for initial modelling choices, compare candidates on validation with MAE and RMSE, and freeze selection and evaluation rules before formal testing. All methods must use matching origin, target date, lead time and information availability.
+The split is chronological: training 2015–2023 (3,287 days); validation 2024–2025 (731 days); retrospective test 2026-01-01 to 2026-12-08 (342 days). We use training data for initial modelling choices, compare candidates on validation with MAE and RMSE, and freeze selection and evaluation rules before formal testing. All methods must use matching origin, target date, lead time and information availability.
 
-**Evaluation integrity:** Previous exploratory notebook versions already calculated some 2026 metrics. Those are preliminary and should not be represented as independent final evaluation. The group must not tune based on those results and should confirm with the lecturer whether this test range is acceptable or a genuinely unseen later period is required. No 2026 performance evaluation is performed in Notebook 01.
+**Revised Checkpoint 3:** additive seasonal smoothing, restricted ARIMA(1,1,0) for temperature / (1,0,0) for rainfall, and restricted SARIMA(1,0,0)(0,1,0)[365] for both targets were added. Six comparable validation models were evaluated. Naïve temperature and SES rainfall were selected on validation MAE; see [full comparison](../results/model_comparison.csv). Earlier prototypes and archived evaluations inspected 2026. The 2026 exercise is a disclosed retrospective test, not a newly unseen holdout. No model selection or parameter tuning uses the revised test outputs. The group reported that the lecturer approved the disclosed retrospective 2026 test. The uploaded Notebook 05 still contains an approval placeholder, and the actual dated approval/reference and pre-test group-review details have not been supplied in the repository. Record the truthful evidence before submission. The successful technical freeze check does not certify approval.
+
+The final operational CSV was downloaded on 28 December 2026 and supplies 13 additional days through 21 December. The original assessment data are preserved. The archived issue on 28 December predicts 29 December–4 January, with uncertainty documented in [final results](final_results_summary.md). This update records implementation progress without changing the approved topic.
 
 ## 5. Topic registration — due 17 December
 
@@ -72,7 +74,7 @@ The split is chronological: training 2015–2023 (3,287 days); validation 2024�
 - Preferred-topic approval status: Approved (confirmed by group member).
 - Target approval date: 18 December.
 - Confirm the exact alternative entry and category/duplicate status against the registration sheet; the humidity alternative is tentative and not represented as separately approved.
-- Planned test range: 2026-01-01 to 2026-12-08, subject to the evaluation-integrity caveat above.
+- Retrospective test range: 2026-01-01 to 2026-12-08; previously examined, as disclosed above.
 
 ## 6. Team plan and milestones
 

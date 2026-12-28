@@ -1,53 +1,49 @@
 # Independent project checkpoints
-## Registration — Due 17 Dec (ungraded)
-- [ ] Preferred and alternative topics, sources and categories registered; no duplicate
-- [ ] Category limit checked (maximum two groups); substantially identical dataset/target/objective combinations excluded
-- [ ] Status recorded; first suitable proposal gets priority; target approval 18 Dec
-- [ ] Preliminary data checks and setup may continue while pending; do not finalize topic or model until approved; flag pending status in A3.1
 
-## A3.1 — Due 21 Dec (5%)
-Work in `notebooks/project/01_data_exploration.ipynb`.
-- [ ] Real-world decision, target, units, frequency and forecast horizon
-- [ ] Data source, access/licence, date range, observation count, missing values, duplicate timestamps and gaps
-- [ ] Reserve final test dates before target-pattern exploration for model selection; use training data for modelling EDA
-- [ ] Initial time plot with labelled axes/units and interpretation; suitable dataset justification
-- [ ] GitHub README, proposal, team roles, contribution log and data documentation
+Based on the TSA301 final project guide. Checked boxes below refer to **verified technical artifacts**, not proof of submission or individual participation.
 
-## A3.2 — Due 25 Dec (5%)
-Complete project notebooks 02–04.
+## Registration (ungraded)
+- [x] Preferred weather topic approved as reported by group.
+- [ ] Confirm actual alternative registration/category, duplicate check and registration evidence.
 
-### Technical evidence verified on the original dataset
-- [x] Chronological split with dates and no random shuffling: training 2015–2023, validation 2024–2025, planned retrospective test 1 Jan–8 Dec 2026 (Notebook 02).
-- [x] Naïve and seasonal naïve baselines for lead days 8–14 (seven forecast dates after a fixed observation delay) (Notebook 03).
-- [x] Additional previously learned model: SES with justified training-only alpha selection (Notebook 04).
-- [x] Comparable preliminary validation predictions, MAE/RMSE, labelled actual-versus-forecast plots and interpretation (Notebooks 03–04 and results folder).
-- [x] All 31 code cells rerun in a clean folder on 21 December; seven CSV tables matched archived lead-8–14 validation outputs. Fixed-origin example verifies the seven matched forecast dates.
-- [x] No new test predictions or test scores generated in Notebooks 02–04. Previous exploratory and archived retrospective evaluations are disclosed; do not claim 2026 is untouched.
+## A3.1 — Problem and Data Suitability (due 21 Dec; 5%)
+- [x] Problem, intended user, targets, units, frequency and revised horizon.
+- [x] Source/retrieval, daily date range, missing values, duplicate/gap checks and justification in 01/data README.
+- [x] Chronological split and training-only time series exploration; earlier full-period prototype exposure explicitly disclosed.
+- [x] Labelled training plots, monthly patterns, autocorrelation and interpretation.
+- [x] README and proposal prepared; contribution log present.
+- [ ] Record actual member roles, registration, checkpoint review and submission reference.
 
-### Group confirmation before submission
-- [x] Lecturer approval of disclosed retrospective 2026 testing reported by group member. Record the actual approval evidence if available; avoid test-based tuning.
-- [ ] Run 02–04 locally in sequence; review results, interpretations and dependency information.
-- [ ] Preserve/update README and earlier checkpoint records; verify actual member tasks, shared review and contribution links in the team log.
-- [ ] Confirm that the lecturer has access and that all members can explain their assigned work.
-- [ ] Merge reviewed changes into the shared repository; record the dated checkpoint commit or tag and submit the repository link via the lecturer's announced channel.
+## A3.2 — Baseline and Models (due 25 Dec; 5%)
+- [x] Notebook 02 chronological train/validation pipeline; 2015–2023 and 2024–2025.
+- [x] Notebook 03 naïve and seasonal naïve baselines.
+- [x] Notebook 04 SES learned model trained on training only; same leads 8–14 for comparison.
+- [x] MAE/RMSE, preliminary predictions/plots and interpretation on validation.
+- [x] Existing checkpoint results preserved; all six project notebooks saved executed in the final ZIP.
+- [ ] Confirm actual review, contributors, dependency versions and dated submission reference.
 
-**Status:** technical draft verified; team confirmation and submission pending. No advanced models required.
+## A3.3 — Validation and Evaluation (due 30 Dec; 5%)
+- [x] Added taught statistical candidates, differencing, ACF/PACF and residual diagnostics.
+- [x] Fixed chronological comparable origins, lead days 8–14, training-only fitting, selection by validation MAE.
+- [x] Recorded freeze SHA and successful technical frozen-file/snapshot checks in actual notebook outputs.
+- [x] Retrospective evaluation executed; genuine comparison CSV, predictions, lead metrics and plots.
+- [x] Disclose earlier use of 2026 and report revised evaluation without calling it unseen.
+- [x] Interpret selection, test errors and limitations in Notebook 05/README/checkpoint review.
+- [ ] Attach real lecturer approval/reference (reported by group but placeholder still in Notebook 05); confirm true pre-test review and freeze.
+- [ ] Record actual individual responsibilities, PR/review evidence, merge and submit reviewed dated commit/tag.
 
-## A3.3 — Due 30 Dec (5%)
-Extend suitable taught statistical models in Notebook 04 as needed and complete project Notebook 05 for the revised evaluation. Consider stationarity/differencing, ACF/PACF and residual diagnostics from Week 12.
-- [ ] Forecast origins, horizon, timestamp alignment and observation availability documented consistently for all models
-- [ ] Preprocessing and model selection use training/validation only; no test-based tuning
-- [ ] Freeze revised model selection and evaluation protocol before any agreed retrospective re-evaluation; report the previous evaluation and avoid test-driven tuning
-- [ ] MAE and RMSE, comparison table, plots, residual/error checks as appropriate, limitations and decision-use interpretation
-- [ ] Update team contributions and record checkpoint commit/tag
+## A4.1 — Final group portfolio (due 4 Jan 2027; 20%)
+- [x] All six official notebooks saved with executed cells and no saved errors.
+- [x] Separate documented operational update through 21 Dec; unchanged original data.
+- [x] Actual fourteen-row forecast CSV, issue 28 Dec, dates 29 Dec–4 Jan, two labelled plots and approximate error bands, archived provenance.
+- [x] Report uncertainty, practical interpretation, actual test metrics and final numerical results.
+- [x] Updated written documentation drafted using actual result files; references and AI acknowledgement.
+- [ ] Add actual approval and contribution evidence, review documentation, dependency versions, verify lecturer access.
+- [ ] Create and verify docs/presentation.pdf using the actual figures and tables.
+- [ ] Leader reviews/merges final PR; record and submit final commit/tag and repository link.
 
-## A4.1 / A4.2 — Due 4 Jan 2027 (20% + 10%)
-Complete project notebook 06 and verify the entire project workflow.
-- [ ] Complete README, data provenance/retrieval, notebooks, dependency versions and run order
-- [ ] `results/model_comparison.csv`, `results/forecasts.csv` and labelled plots in `results/figures/`
-- [ ] Forecast dates, units, intended decision, uncertainty and limitations explained
-- [ ] `docs/presentation.pdf` and contribution evidence; every member prepared for individual defence
-- [ ] AI assistance, external code and data acknowledged; optional deployment is ungraded
-- [ ] Repository accessible; checkpoint commit/tag recorded; each member ready to demonstrate work
+## A4.2 — Individual defence (due 4 Jan 2027; 10%)
+- [x] Defence preparation guide exists.
+- [ ] Each member demonstrates their own contribution, understanding and practical skills.
 
-For **each** checkpoint, submit the repository link with a dated commit or tag via the lecturer-announced channel. The registration is ungraded. See `assessment_rubrics.md` for the existing criteria and five performance levels.
+Submission status must be confirmed by the group; no checkpoint score is claimed. See assessment_rubrics.md and final_portfolio_checklist.md.
