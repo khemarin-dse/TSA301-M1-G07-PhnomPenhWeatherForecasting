@@ -1,0 +1,3 @@
+target,nominal_coverage,retrospective_coverage,forecast_rows
+rainfall,0.8,0.790447504302926,2324
+temperature_mean,0.8,0.806368330464716,2324

@@ -1,0 +1,2 @@
+issue_date,updated_download_date,origin,latest_complete_in_download,first_forecast,last_forecast,first_lead,last_lead,freeze_commit,operational_csv,operational_sha256,original_overlap_temperature_revisions,original_overlap_rainfall_revisions,interval_method
+2026-12-28,2026-12-28,2026-12-21,2026-12-21,2026-12-29,2027-01-04,8,14,46a3ca8b91d8125b559d5e798b92928c866a1440,data\raw\Phnom_Penh_Weather_Operational.csv,671c0f459d0c4d59ffcce36eb002a603ff978706df49c11ff6a137a7b57cfac0,1968,0,80% empirical validation-error band by lead; not guaranteed

@@ -28,3 +28,7 @@ Install dependencies with `%pip install -r requirements.txt`. Open or upload the
 
 ## Learning and reproducibility
 Use the separately distributed examples for practice. Do not submit fictional practice outputs. Complete your own TODOs, justify choices, record exact versions, and verify your workflow from a fresh repository copy. Follow Final Project Guide v9 and its rubrics. See `scaffold_workflow.md`.
+
+
+## Final project workflow (as verified 28 Dec)
+Use a real Git clone for the frozen evaluation and final forecast checks; a plain archive does not have the commit ancestry needed for Notebook 05/06. Keep both original and operational CSVs. The actual saved run configuration records the final issued forecast on 28 Dec. To replay it later, keep its issue date, operational dataset hash and saved run record unchanged. If regenerating notebooks 01–04, do not overwrite frozen validation files with incompatible versions; verify the matching environment and exact Git snapshot before running the test or forecast gate. The leader should record actual dependency versions from the real run (python -m pip show pandas numpy matplotlib scipy statsmodels) and verify the final merged repository. Review approval and contribution evidence before submission.
