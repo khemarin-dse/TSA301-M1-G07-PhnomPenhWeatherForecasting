@@ -1,0 +1,3 @@
+target,unit,model,MAE,RMSE,first_lead,last_lead,training_end,validation_end
+rainfall,mm,SES,3.5346480884980482,5.842050213381583,8,14,2023-12-31,2025-12-31
+temperature_mean,°C,Naive,1.0864870219932634,1.3784817761337833,8,14,2023-12-31,2025-12-31
