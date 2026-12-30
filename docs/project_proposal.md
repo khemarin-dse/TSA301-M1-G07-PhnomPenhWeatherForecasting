@@ -107,4 +107,4 @@ The lecturer has accepted the repository invitation, as confirmed by the group m
 - Forecasting: Principles and Practice – [Time series graphics](https://otexts.com/fpp3/graphics.html) and [Forecasting toolbox](https://otexts.com/fpp3/toolbox.html).
 - pandas [time series tutorial](https://pandas.pydata.org/docs/getting_started/intro_tutorials/09_timeseries.html).
 
-ChatGPT assisted with drafting documentation, adapting code and explaining results. Each group member must verify the analysis, identify their real work and be able to explain the code and modelling choices. Practice materials and fictional data remain outside the assessed repository.
+Each group member must verify the analysis, identify their real work and be able to explain the code and modelling choices. Practice materials and fictional data remain outside the assessed repository.

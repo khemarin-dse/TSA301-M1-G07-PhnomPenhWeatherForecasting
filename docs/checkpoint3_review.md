@@ -23,4 +23,4 @@ Temperature error by lead fluctuates rather than strictly increasing in the retr
 - [ ] Record actual selection review/confirmation and member evidence in team_contributions.md.
 - [ ] Leader reviews final PR, verifies lecturer access, records dated submission commit/tag and submits through announced channel by 30 December.
 
-The final report and presentation should use the actual retrospective numbers and explicitly disclose prior exposure, not describe 2026 as unseen. ChatGPT assisted drafting and verification; group members should explain their own work.
+The final report and presentation should use the actual retrospective numbers and explicitly disclose prior exposure, not describe 2026 as unseen.
