@@ -60,6 +60,147 @@ NAMES = {"temperature_mean": "Temperature", "rainfall": "Rain"}
 
 st.set_page_config(page_title="Phnom Penh Weather Forecast", page_icon="🌦️")
 
+# -------------------------------------------------------------------
+# Professional interface styling
+# -------------------------------------------------------------------
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #172033;
+    --muted: #64748b;
+    --brand: #176b87;
+    --brand-dark: #104e66;
+    --surface: #ffffff;
+    --line: #e5edf2;
+}
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
+.stApp {
+    background: linear-gradient(180deg, #f4f8fb 0%, #f8fafc 42%, #f4f7fa 100%);
+    color: var(--ink);
+}
+.block-container {
+    max-width: 1180px;
+    padding-top: 2.2rem;
+    padding-bottom: 3rem;
+}
+h1, h2, h3 {
+    color: var(--ink);
+    letter-spacing: -0.035em;
+}
+h1 { font-weight: 800; }
+h2, h3 { font-weight: 700; }
+[data-testid="stHeader"] { background: rgba(244,248,251,.86); }
+[data-testid="stMetric"] {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 24px rgba(23, 48, 68, .045);
+}
+[data-testid="stMetricLabel"] p {
+    color: var(--muted);
+    font-weight: 600;
+}
+[data-testid="stMetricValue"] {
+    color: var(--brand-dark);
+    font-weight: 800;
+}
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    background: #eaf1f5;
+    padding: 7px;
+    border-radius: 14px;
+}
+.stTabs [data-baseweb="tab"] {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    color: #526476;
+    font-weight: 650;
+}
+.stTabs [aria-selected="true"] {
+    background: white !important;
+    color: var(--brand-dark) !important;
+    box-shadow: 0 2px 8px rgba(20, 50, 70, .08);
+}
+.stButton button, .stDownloadButton button {
+    border-radius: 10px;
+    font-weight: 650;
+}
+div[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: 1px solid rgba(23,107,135,.12);
+}
+div[data-testid="stSelectbox"] label,
+div[data-testid="stRadio"] label {
+    color: #334155;
+    font-weight: 650;
+}
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+hr {
+    border-color: #e2eaf0;
+}
+.hero {
+    background: linear-gradient(120deg, #123e56 0%, #176b87 58%, #2a91a0 100%);
+    border-radius: 24px;
+    padding: 30px 34px;
+    color: white;
+    margin: 0 0 24px 0;
+    box-shadow: 0 16px 36px rgba(18, 62, 86, .16);
+}
+.hero-kicker {
+    color: #bce7ed;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .72rem;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+.hero h1 {
+    color: white !important;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin: 0 0 8px 0;
+    line-height: 1.12;
+}
+.hero p {
+    color: #e2f2f5;
+    font-size: 1rem;
+    margin: 0;
+    max-width: 700px;
+}
+.section-kicker {
+    color: var(--brand);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin-bottom: -8px;
+}
+div[data-testid="stCaptionContainer"] p {
+    color: var(--muted);
+}
+@media (max-width: 700px) {
+    .block-container { padding: 1.1rem 1rem 2rem; }
+    .hero { padding: 24px 22px; border-radius: 18px; }
+    .stTabs [data-baseweb="tab"] { padding: 0 10px; }
+}
+.week { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.day-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px; text-align: center; color: var(--ink); }
+.day-card .name { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.day-card .icon { font-size: 1.8rem; margin: 4px 0; }
+.day-card .temp { font-size: 1.15rem; font-weight: 800; color: var(--brand-dark); }
+.day-card .rain { font-size: .78rem; color: var(--muted); }
+</style>
+""", unsafe_allow_html=True)
+
 
 def load_forecast():
     data = pd.read_csv(FORECAST_FILE, parse_dates=["date", "issue_date", "origin"])
@@ -127,11 +268,24 @@ def describe_rain(expected, highest):
     return icon, words, advice
 
 
+def soft_style(graph):
+    """White background with soft blue-grey text and lines, so nothing on a graph is black."""
+    return (
+        graph.configure(background="#ffffff")
+        .configure_view(stroke=None)
+        .configure_axis(
+            labelColor="#64748b", titleColor="#176b87",
+            gridColor="#e5edf2", domainColor="#cbd5e1", tickColor="#cbd5e1",
+        )
+        .configure_legend(labelColor="#64748b", titleColor="#176b87")
+    )
+
+
 def chart(data, title, unit, color):
     """Dots for expected values, bars for the likely range."""
     table = data.reset_index()
     table["Day"] = table["date"].dt.strftime("%a %d %b")
-    base = alt.Chart(table).encode(x=alt.X("Day:N", sort=None, title=None, axis=alt.Axis(labelAngle=-45)))
+    base = alt.Chart(table).encode(x=alt.X("Day:N", sort=None, title=None, axis=alt.Axis(labelAngle=0, labelOverlap=True)))
     tips = [
         alt.Tooltip("Day:N"),
         alt.Tooltip("forecast:Q", title=f"Expected ({unit})", format=".1f"),
@@ -144,12 +298,17 @@ def chart(data, title, unit, color):
     )
     expected = base.mark_point(filled=True, size=90, color=color).encode(y="forecast:Q", tooltip=tips)
     st.subheader(title)
-    st.altair_chart(likely + expected, width="stretch")
+    st.altair_chart(soft_style((likely + expected).properties(height=320)), width="stretch", theme=None)
     st.caption("Dot = expected value. Shaded bar = the likely range.")
 
 
-st.title("🌦️ Phnom Penh Weather Forecast")
-st.write("See the expected temperature and rain, and compare the 6 forecasting models.")
+st.markdown("""
+<div class="hero">
+  <div class="hero-kicker">TSA301 · Group 07</div>
+  <h1>Phnom Penh Weather Forecast</h1>
+  <p>Daily temperature and rain forecast, with advice on whether to take an umbrella.</p>
+</div>
+""", unsafe_allow_html=True)
 
 if not FORECAST_FILE.exists():
     st.error("Forecast file not found. Put app.py in the main project folder, next to the results folder.")
@@ -159,44 +318,45 @@ temp, rain = load_forecast()
 dates = list(temp.index)
 today = pd.Timestamp.now(tz="Asia/Bangkok").normalize().tz_localize(None)
 
-forecast_tab, models_tab, compare_tab = st.tabs(["🌦️ Forecast", "📚 The 6 models", "⚖️ Compare models"])
+forecast_tab, compare_tab, models_tab = st.tabs(["🌦️ Forecast", "⚖️ Compare models", "📚 About the models"])
 
 with forecast_tab:
-    st.success(
-        "⭐ **Recommended forecast.** Temperature uses the **Naive** model and rain uses **SES**. "
-        "They had the smallest average error on 2024-2025 data (temperature: Naive tied with SES, "
-        "and Naive is simpler)."
-    )
     if today > dates[-1]:
         st.warning(f"These forecasts ended on {dates[-1]:%d %B %Y}. They are old and do not describe today's weather.")
 
-    day = st.selectbox(
-        "Choose a day",
-        dates,
-        index=dates.index(today) if today in dates else 0,
-        format_func=lambda d: f"{d:%A, %d %B %Y}" + (" (today)" if d == today else ""),
-    )
+    start = today if today in dates else dates[0]
+    picked_day = st.pills("Tap a day", dates, default=start, format_func=lambda d: f"{d:%a %d %b}")
+    day = start if picked_day is None else picked_day
 
     t, r = temp.loc[day], rain.loc[day]
     icon, words, advice = describe_rain(r["forecast"], r["upper_80"])
 
     st.header(f"{icon} {words}")
+    st.caption(f"{day:%A, %d %B %Y}" + (" · Today" if day == today else ""))
 
     left, right = st.columns(2)
     with left:
         st.metric("🌡️ Average temperature", f"{t['forecast']:.1f} °C")
-        st.write(f"Likely between **{t['lower_80']:.1f}** and **{t['upper_80']:.1f} °C**")
-        st.caption("Average over the whole day and night, not the hottest time.")
+        st.caption(f"Likely {t['lower_80']:.1f} to {t['upper_80']:.1f} °C (day and night average)")
     with right:
-        st.metric("💧 Rain", f"{r['forecast']:.1f} mm")
-        st.write(f"Likely between **{r['lower_80']:.1f}** and **{r['upper_80']:.1f} mm**")
-        st.caption("Total rain for the day.")
+        st.metric("💧 Total rain", f"{r['forecast']:.1f} mm")
+        st.caption(f"Likely {r['lower_80']:.1f} to {r['upper_80']:.1f} mm")
 
     st.info(advice)
 
     st.divider()
-    st.header("All 7 days")
-    temp_tab, rain_tab, table_tab = st.tabs(["Temperature", "Rain", "Table"])
+    st.markdown('<div class="section-kicker">7-day outlook</div>', unsafe_allow_html=True)
+    st.header("The week ahead")
+    cards = ""
+    for d in dates:
+        day_icon = describe_rain(rain.loc[d, "forecast"], rain.loc[d, "upper_80"])[0]
+        cards += (
+            f'<div class="day-card"><div class="name">{d:%a %d}</div><div class="icon">{day_icon}</div>'
+            f'<div class="temp">{temp.loc[d, "forecast"]:.1f}°C</div>'
+            f'<div class="rain">{rain.loc[d, "forecast"]:.1f} mm rain</div></div>'
+        )
+    st.markdown(f'<div class="week">{cards}</div>', unsafe_allow_html=True)
+    temp_tab, rain_tab, table_tab = st.tabs(["Temperature chart", "Rain chart", "Table"])
     with temp_tab:
         chart(temp, "Average temperature", "°C", "#e4572e")
     with rain_tab:
@@ -214,6 +374,7 @@ with forecast_tab:
     with st.expander("How should I read this?"):
         st.markdown(
             f"""
+- **Models used:** Naive for temperature and SES for rain, chosen for their small average error on 2024-2025 data.
 - **Likely range:** the real value should fall inside it about 8 times out of 10.
 - **Why are the days so similar?** The models carry the latest weather level forward,
   so they cannot predict sudden changes or storms.
@@ -226,7 +387,9 @@ all_models = run_all_models()
 scores = load_scores()
 
 with models_tab:
-    st.write("A **model** is a method for guessing future weather from past weather. Choose one to learn about it.")
+    st.markdown('<div class="section-kicker">Model library</div>', unsafe_allow_html=True)
+    st.subheader("Understand the forecasting methods")
+    st.write("Explore how each model works, where it performs well, and where its limitations matter.")
     model = st.selectbox("Choose a model", MODELS)
     idea, how, good, weak = INFO[model]
     st.subheader(f"{model}: {idea}")
@@ -243,7 +406,9 @@ with models_tab:
         st.write(f"Average past error: **{score['validation_MAE']:.2f} {unit}**. {note}")
 
 with compare_tab:
-    st.write("See all 6 models side by side.")
+    st.markdown('<div class="section-kicker">Performance analysis</div>', unsafe_allow_html=True)
+    st.subheader("Compare the six forecasting models")
+    st.write("Review forecast differences and validation errors to understand each model’s performance.")
     target = st.radio("What do you want to compare?", TARGETS, format_func=NAMES.get, horizontal=True)
     unit = UNITS[target]
     data = all_models[all_models["target"] == target].copy()
@@ -257,7 +422,7 @@ with compare_tab:
         strokeDash=alt.StrokeDash("model:N", sort=MODELS, title="Model", legend=alt.Legend(orient="bottom", columns=3)),
         tooltip=["Day", "model", alt.Tooltip("forecast:Q", format=".2f")],
     )
-    st.altair_chart(lines, width="stretch")
+    st.altair_chart(soft_style(lines), width="stretch", theme=None)
     wide = data.pivot(index="date", columns="model", values="forecast")[MODELS]
     wide.index = wide.index.strftime("%a %d %b")
     wide.index.name = "Day"
@@ -275,7 +440,7 @@ with compare_tab:
         color=alt.Color("Used?:N", scale=alt.Scale(domain=["Used in forecast", "Not used"], range=["#27ae60", "#95a5a6"]), title=None),
         tooltip=["model", alt.Tooltip("validation_MAE:Q", format=".3f"), alt.Tooltip("validation_RMSE:Q", format=".3f")],
     )
-    st.altair_chart(bars, width="stretch")
+    st.altair_chart(soft_style(bars), width="stretch", theme=None)
     table = ranked.sort_values("validation_MAE", kind="stable")[["model", "validation_MAE", "validation_RMSE"]]
     table.columns = ["Model", f"MAE ({unit})", f"RMSE ({unit})"]
     st.dataframe(table.round(3), hide_index=True, width="stretch")
@@ -284,3 +449,13 @@ with compare_tab:
         st.info("Naive and SES tie. Naive is used because it is simpler.")
     else:
         st.info("SES has the smallest average error, so it is used for rain.")
+
+
+st.markdown("""
+<div style="margin-top: 34px; padding: 18px 4px 4px; border-top: 1px solid #e2eaf0;
+            color: #718096; font-size: .82rem; text-align: center;">
+  <strong style="color:#365568;">Phnom Penh Weather Forecast</strong>
+  &nbsp;·&nbsp; TSA301 Group 07
+  <br>Academic forecasting project · Use official weather services for safety alerts.
+</div>
+""", unsafe_allow_html=True)
